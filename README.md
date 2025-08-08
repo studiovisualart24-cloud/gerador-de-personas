@@ -22,6 +22,26 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            max-width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
     </style>
 </head>
 <body class="bg-gray-100 flex flex-col items-center p-4 min-h-screen">
@@ -35,27 +55,27 @@
         <div class="space-y-6">
             <div>
                 <label for="empresa" class="block text-sm font-medium text-gray-700">Nome ou Descrição da Empresa:</label>
-                <textarea id="empresa" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Ponto do Espeto, um restaurante de espetinhos..."></textarea>
+                <textarea id="empresa" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: SG Gráfic Design, uma agência de design..."></textarea>
             </div>
             <div>
                 <label for="publico" class="block text-sm font-medium text-gray-700">Público-Alvo:</label>
-                <textarea id="publico" rows="3" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Jovens adultos, de 25 a 40 anos, que moram na região de Belo Horizonte e gostam de churrasco..."></textarea>
+                <textarea id="publico" rows="3" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Pequenos e médios empresários que precisam de uma identidade visual..."></textarea>
             </div>
             <div>
                 <label for="objetivos" class="block text-sm font-medium text-gray-700">Objetivos de Marketing:</label>
-                <textarea id="objetivos" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Aumentar as vendas online, atrair mais clientes para o restaurante, criar uma comunidade..."></textarea>
+                <textarea id="objetivos" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Aumentar a base de clientes, gerar mais leads, criar um portfólio online..."></textarea>
             </div>
             <div>
                 <label for="problemas" class="block text-sm font-medium text-gray-700">Problemas que a empresa resolve para o cliente:</label>
-                <textarea id="problemas" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Oferece refeições rápidas e saborosas para quem não quer cozinhar..."></textarea>
+                <textarea id="problemas" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Ajuda empresas a criar uma marca forte e profissional que se destaque..."></textarea>
             </div>
             <div>
                 <label for="diferenciais" class="block text-sm font-medium text-gray-700">Diferenciais da empresa:</label>
-                <textarea id="diferenciais" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Ingredientes frescos, molhos caseiros, entrega rápida..."></textarea>
+                <textarea id="diferenciais" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: Atendimento personalizado, prazos de entrega rápidos, foco em design moderno e elegante..."></textarea>
             </div>
             <div>
                 <label for="canais" class="block text-sm font-medium text-gray-700">Canais de comunicação e vendas atuais:</label>
-                <textarea id="canais" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: WhatsApp, Instagram, Google Meu Negócio, panfletos no bairro..."></textarea>
+                <textarea id="canais" rows="2" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Ex: WhatsApp, Instagram, Google Meu Negócio..."></textarea>
             </div>
             <div>
                 <label for="telefone" class="block text-sm font-medium text-gray-700">Telefone para contato:</label>
@@ -76,8 +96,37 @@
         </div>
     </div>
 
+    <!-- Modal de mensagem -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold text-red-600 mb-4">Chave de API ausente!</h3>
+            <p class="text-gray-700">Por favor, insira sua chave de API do Gemini no código para usar a ferramenta.</p>
+            <button onclick="closeModal()" class="mt-6 py-2 px-6 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Insira sua chave de API do Google Gemini aqui para usar a ferramenta.
+            // Para obter uma chave, acesse https://aistudio.google.com/app/apikey
+            const userApiKey = ""; /* curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent" \
+  -H 'Content-Type: application/json' \
+  -H 'X-goog-api-key: GEMINI_API_KEY' \
+  -X POST \
+  -d '{
+    "contents": [
+      {
+        "parts": [
+          {
+            "text": "Explain how AI works in a few words"
+          }
+        ]
+      }
+    ]
+  }' */
+
             const empresaInput = document.getElementById('empresa');
             const publicoInput = document.getElementById('publico');
             const objetivosInput = document.getElementById('objetivos');
@@ -91,8 +140,27 @@
             const loadingSpinner = document.getElementById('loading-spinner');
             const resultsContainer = document.getElementById('results-container');
             const resultsContent = document.getElementById('results-content');
+            const messageModal = document.getElementById('message-modal');
+
+            // Função para mostrar o modal
+            function showModal(message) {
+                const modalText = messageModal.querySelector('p');
+                modalText.textContent = message;
+                messageModal.style.display = 'flex';
+            }
+
+            // Função para fechar o modal
+            window.closeModal = () => {
+                messageModal.style.display = 'none';
+            };
 
             generateButton.addEventListener('click', async () => {
+
+                if (!userApiKey) {
+                    showModal('Para usar a ferramenta em seu próprio site, você precisa inserir sua chave de API no código. Consulte as instruções no arquivo.');
+                    return;
+                }
+
                 const empresa = empresaInput.value.trim();
                 const publico = publicoInput.value.trim();
                 const objetivos = objetivosInput.value.trim();
@@ -103,7 +171,7 @@
 
 
                 if (!empresa || !publico || !objetivos || !problemas || !diferenciais || !canais || !telefone) {
-                    alert('Por favor, preencha todos os campos para gerar a persona e a estratégia.');
+                    showModal('Por favor, preencha todos os campos para gerar a persona e a estratégia.');
                     return;
                 }
 
@@ -143,7 +211,7 @@
 
                     const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
                     const payload = { contents: chatHistory };
-                    const apiKey = "";
+                    const apiKey = userApiKey;
                     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
 
                     let response;

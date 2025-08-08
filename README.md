@@ -111,7 +111,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             // Insira sua chave de API do Google Gemini aqui para usar a ferramenta.
             // Para obter uma chave, acesse https://aistudio.google.com/app/apikey
-            const userApiKey = AIzaSyAhzNsx2g08AjJlmxYkNq1m8nEPjF3iq2M
+            const userApiKey = "";
 
             const empresaInput = document.getElementById('empresa');
             const publicoInput = document.getElementById('publico');
@@ -255,5 +255,3 @@
         });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-</body>
-</html>
